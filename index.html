@@ -39,6 +39,7 @@
 @media(prefers-reduced-motion:reduce){.intro-screen *{animation:none!important;transition:none!important}}
 
 </style>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#070b18">
 </head>
 <body>
 
@@ -384,6 +385,15 @@ if($('deedsProgress'))$('deedsProgress').textContent='أنجزت '+n+' من 6 أ
 }
 updateDeeds();
 })();
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(console.error);
+  });
+}
 </script>
 
 </body></html>
