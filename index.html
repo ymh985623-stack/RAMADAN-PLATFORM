@@ -217,6 +217,36 @@ allahNames.forEach((name,i)=>{let card=document.createElement('div');card.style.
 
 
 
+
+// صفحة شكر وتقدير لميس أسراء فهيم
+const thanksSection=document.createElement('section');
+thanksSection.className='section';
+thanksSection.id='thanks';
+thanksSection.innerHTML=`
+<div class="wrap" style="max-width:850px;text-align:center">
+ <div style="font-size:55px;color:#e8c778;margin-bottom:12px">✦</div>
+ <small style="color:#e8c778;letter-spacing:2px">بِكُلِّ حُبٍّ وَامْتِنَان</small>
+ <h2 style="color:#e8c778;font-size:clamp(27px,5vw,42px);margin:15px 0">رسالة شكر وتقدير</h2>
+ <div style="border:1px solid #c9a45c88;border-radius:22px;padding:clamp(22px,5vw,42px);background:linear-gradient(145deg,#182238,#0b1220);box-shadow:0 15px 45px #0005">
+  <div style="font-size:42px;margin-bottom:15px">🌷</div>
+  <h3 style="color:#f0d38c;font-size:25px;margin-bottom:22px">إلى ميس أسراء فهيم</h3>
+  <p style="font-size:18px;line-height:2.2;color:#f3f0e8">بكل معاني الشكر والتقدير، نتقدم لحضرتك بخالص الامتنان على مجهودك الكبير ودعمك المستمر، وحرصك الدائم على تعليمنا وتشجيعنا على الإبداع والتطوير.</p>
+  <p style="font-size:18px;line-height:2.2;color:#f3f0e8">بفضل توجيهاتك وتشجيعك، اتعلمنا إن البرمجة مش مجرد أكواد، لكنها وسيلة للإبداع وتحويل الأفكار إلى مشاريع حقيقية.</p>
+  <p style="font-size:18px;line-height:2.2;color:#f3f0e8">شكرًا على وقتك وصبرك وثقتك فينا، وعلى كل معلومة ونصيحة قدمتيها لينا. ربنا يجازي حضرتك كل خير، ونتمنى نكون دايمًا عند حسن ظنك.</p>
+  <div style="height:1px;background:#c9a45c66;margin:25px 0"></div>
+  <p style="color:#e8c778;font-size:20px;font-weight:bold">بكل احترام وتقدير ❤️</p>
+  <p style="color:#d8dce5;font-size:16px">طلابك</p>
+ </div>
+ <p style="color:#c9a45c;margin-top:22px">🌙 شكرًا لكل من يزرع العلم والأمل في قلوبنا 🌙</p>
+</div>`;
+const siteFooter=document.querySelector('footer');
+if(siteFooter)siteFooter.before(thanksSection);
+else document.body.append(thanksSection);
+const thanksLink=document.createElement('a');
+thanksLink.href='#thanks';
+thanksLink.textContent='شكر وتقدير';
+document.querySelector('#navLinks')?.append(thanksLink);
+
 // نظام الصفحات المستقلة داخل الموقع
 (function(){
 const pageSections=Array.from(document.querySelectorAll('main section, body > section'));
@@ -229,7 +259,8 @@ azkar:'الأذكار والأدعية',
 challenge:'تحدي رمضان',
 lessons:'المحاضرات',
 about:'عن الشيخ',
-names:'أسماء الله الحسنى'
+names:'أسماء الله الحسنى',
+thanks:'شكر وتقدير لميس أسراء فهيم'
 };
 
 const oldButton=document.getElementById('pageBackButton');
