@@ -428,8 +428,11 @@ extraWrap.innerHTML=`
  </div>
 </section>`;
 const siteFooterForExtras=document.querySelector('footer');
-if(siteFooterForExtras)siteFooterForExtras.before(extraWrap);
-else document.body.append(extraWrap);
+const extraSections=[...extraWrap.children];
+extraSections.forEach(section=>{
+ if(siteFooterForExtras)siteFooterForExtras.before(section);
+ else document.body.append(section);
+});
 
 // المسابقة
 (function(){
