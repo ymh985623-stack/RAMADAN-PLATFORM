@@ -247,6 +247,107 @@ thanksLink.href='#thanks';
 thanksLink.textContent='شكر وتقدير';
 document.querySelector('#navLinks')?.append(thanksLink);
 
+
+// لوحة متابعة رمضان
+const dashboardStyle=document.createElement('style');
+dashboardStyle.textContent=`
+.dashboard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-top:25px}
+.dash-card{background:linear-gradient(145deg,#17243a,#0c1424);border:1px solid #c9a45c55;border-radius:18px;padding:20px;box-shadow:0 10px 28px #0003;animation:dashRise .65s ease both;transition:transform .25s,border-color .25s}
+.dash-card:hover{transform:translateY(-4px);border-color:#e8c778}
+.dash-icon{font-size:28px;margin-bottom:10px}
+.dash-title{color:#f0d38c;font-weight:bold;font-size:17px}
+.dash-number{font-size:27px;font-weight:bold;color:#fff;margin:8px 0}
+.dash-track{height:8px;border-radius:20px;background:#ffffff18;overflow:hidden;margin-top:13px}
+.dash-fill{height:100%;width:0;background:linear-gradient(90deg,#b58b42,#f5dc98);border-radius:20px;transition:width .7s ease}
+.dash-note{color:#cbd2df;font-size:13px;margin-top:8px}
+.dash-banner{margin-top:22px;padding:22px;border-radius:18px;text-align:center;background:radial-gradient(ellipse at top,#34435b,#111a2b 72%);border:1px solid #c9a45c66}
+.dash-banner strong{color:#f0d38c;font-size:20px}
+@keyframes dashRise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.dash-card,.dash-fill{animation:none;transition:none}}
+`;
+document.head.appendChild(dashboardStyle);
+
+const dashboardSection=document.createElement('section');
+dashboardSection.className='section';
+dashboardSection.id='dashboard';
+dashboardSection.innerHTML=`
+<div class="wrap">
+ <div class="section-head">
+  <small>خُطْوَاتُكَ فِي رَمَضَان</small>
+  <h2>لوحة متابعة إنجازاتك</h2>
+  <p>تابع تقدمك اليومي في مكان واحد، وخذ كل يوم خطوة جديدة</p>
+ </div>
+ <div class="dashboard-grid">
+  <div class="dash-card">
+   <div class="dash-icon">📋</div><div class="dash-title">المهام اليومية</div>
+   <div class="dash-number" id="dashTasks">0 / 0</div>
+   <div class="dash-track"><div class="dash-fill" id="dashTasksBar"></div></div>
+   <div class="dash-note">متابعة ما اخترته من مهام اليوم</div>
+  </div>
+  <div class="dash-card">
+   <div class="dash-icon">🕌</div><div class="dash-title">متابعة الصلاة</div>
+   <div class="dash-number" id="dashPrayers">0 / 5</div>
+   <div class="dash-track"><div class="dash-fill" id="dashPrayersBar"></div></div>
+   <div class="dash-note">سجل صلواتك لهذا اليوم</div>
+  </div>
+  <div class="dash-card">
+   <div class="dash-icon">🌱</div><div class="dash-title">الأعمال الصالحة</div>
+   <div class="dash-number" id="dashDeeds">0 / 6</div>
+   <div class="dash-track"><div class="dash-fill" id="dashDeedsBar"></div></div>
+   <div class="dash-note">تذكير بالأعمال التي ترغب في متابعتها</div>
+  </div>
+  <div class="dash-card">
+   <div class="dash-icon">📖</div><div class="dash-title">متابعة ختمة القرآن</div>
+   <div class="dash-number" id="dashKhatma">0%</div>
+   <div class="dash-track"><div class="dash-fill" id="dashKhatmaBar"></div></div>
+   <div class="dash-note" id="dashKhatmaNote">0 من 604 صفحة</div>
+  </div>
+ </div>
+ <div class="dash-banner">
+  <div style="font-size:34px;margin-bottom:8px" id="dashBadge">🌙</div>
+  <strong id="dashMessage">ابدأ بخطوة بسيطة</strong>
+  <p style="color:#d7dce6;line-height:1.9;margin:9px 0 0">هذه مؤشرات تنظيمية لتشجيعك على الاستمرار، وليست مقياسًا لقيمة العبادة أو قبولها.</p>
+ </div>
+</div>`;
+document.querySelector('footer')?.before(dashboardSection);
+
+const dashboardLink=document.createElement('a');
+dashboardLink.href='#dashboard';
+dashboardLink.textContent='لوحة الإنجازات';
+document.querySelector('#navLinks')?.append(dashboardLink);
+
+function updateDashboard(){
+ const tasks=[...document.querySelectorAll('#checklist input[data-task]')];
+ const tasksDone=tasks.filter(x=>x.checked).length;
+ const prayers=[...document.querySelectorAll('[data-prayer]')];
+ const prayersDone=prayers.filter(x=>x.checked).length;
+ const deeds=[...document.querySelectorAll('[data-deed]')];
+ const deedsDone=deeds.filter(x=>x.checked).length;
+ const pages=Math.max(0,Math.min(604,Number(localStorage.getItem('ramadanKhatmaPage'))||0));
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value};
+ const bar=(id,n,total)=>{const el=document.getElementById(id);if(el)el.style.width=(total?Math.round(n/total*100):0)+'%'};
+ set('dashTasks',tasksDone+' / '+tasks.length);
+ set('dashPrayers',prayersDone+' / '+(prayers.length||5));
+ set('dashDeeds',deedsDone+' / '+(deeds.length||6));
+ set('dashKhatma',Math.round(pages/604*100)+'%');
+ set('dashKhatmaNote',pages+' من 604 صفحة');
+ bar('dashTasksBar',tasksDone,tasks.length);
+ bar('dashPrayersBar',prayersDone,prayers.length||5);
+ bar('dashDeedsBar',deedsDone,deeds.length||6);
+ bar('dashKhatmaBar',pages,604);
+
+ const message=tasks.length&&tasksDone===tasks.length?'أكملت متابعة مهام اليوم!':
+ tasksDone>0?'تقدم جميل، استمر خطوة بخطوة':'ابدأ بخطوة بسيطة اليوم';
+ set('dashMessage',message);
+ set('dashBadge',tasks.length&&tasksDone===tasks.length?'🏅':tasksDone>0?'⭐':'🌙');
+}
+document.querySelectorAll('#checklist input,[data-prayer],[data-deed]').forEach(el=>{
+ el.addEventListener('change',()=>setTimeout(updateDashboard,0));
+});
+document.getElementById('saveKhatma')?.addEventListener('click',()=>setTimeout(updateDashboard,0));
+updateDashboard();
+
+
 // نظام الصفحات المستقلة داخل الموقع
 (function(){
 const pageSections=Array.from(document.querySelectorAll('main section, body > section'));
