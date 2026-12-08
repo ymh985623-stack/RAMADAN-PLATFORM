@@ -378,6 +378,24 @@ dashboardSection.innerHTML=`
  </div>
 </div>`;
 document.querySelector('footer')?.before(dashboardSection);
+const extraDashCards=document.createElement('div');
+extraDashCards.className='dashboard-grid';
+extraDashCards.style.marginTop='15px';
+extraDashCards.innerHTML=`
+ <div class="dash-card">
+  <div class="dash-icon">📿</div>
+  <div class="dash-title">المسبحة الإلكترونية</div>
+  <div class="dash-number" id="dashTasbih">0</div>
+  <div class="dash-note">إجمالي التسبيحات المحفوظة على جهازك</div>
+ </div>
+ <div class="dash-card">
+  <div class="dash-icon">🌟</div>
+  <div class="dash-title">نسبة إنجاز المهام</div>
+  <div class="dash-number" id="dashPercent">0%</div>
+  <div class="dash-note">نسبة متابعة المهام اليومية</div>
+ </div>`;
+dashboardSection.querySelector('.wrap')?.append(extraDashCards);
+
 
 const dashboardLink=document.createElement('a');
 dashboardLink.href='#dashboard';
@@ -407,6 +425,8 @@ function updateDashboard(){
  const message=tasks.length&&tasksDone===tasks.length?'أكملت متابعة مهام اليوم!':
  tasksDone>0?'تقدم جميل، استمر خطوة بخطوة':'ابدأ بخطوة بسيطة اليوم';
  set('dashMessage',message);
+ set('dashTasbih',String(Number(localStorage.getItem('ramadanTasbih')||0)));
+ set('dashPercent',(tasks.length?Math.round(tasksDone/tasks.length*100):0)+'%');
  set('dashBadge',tasks.length&&tasksDone===tasks.length?'🏅':tasksDone>0?'⭐':'🌙');
 }
 document.querySelectorAll('#checklist input,[data-prayer],[data-deed]').forEach(el=>{
@@ -621,6 +641,139 @@ extraSections.forEach(section=>{
  update();
 })();
 
+
+// مركز التذكيرات - يعمل أثناء فتح الموقع
+(function(){
+const reminderStyle=document.createElement('style');
+reminderStyle.textContent=`
+.reminder-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.reminder-card{background:linear-gradient(145deg,#17243a,#0c1424);border:1px solid #c9a45c66;border-radius:17px;padding:18px;margin:12px 0}
+.reminder-card h3{color:#f0d38c;margin:0 0 10px}
+.reminder-time{width:100%;box-sizing:border-box;background:#0b1424;color:#fff;border:1px solid #c9a45c88;border-radius:10px;padding:12px;font:inherit;margin-top:10px}
+.reminder-action{background:linear-gradient(135deg,#d8b66d,#a77b35);color:#101827;border:0;border-radius:12px;padding:12px 18px;font-weight:bold;cursor:pointer;margin:8px 4px}
+.reminder-status{color:#d7dce6;line-height:1.9;margin-top:12px}
+.reminder-switch{display:flex;align-items:center;gap:9px;color:#f5e9c9;line-height:1.8}
+.reminder-switch input{width:19px;height:19px;accent-color:#d8b66d}
+`;
+document.head.appendChild(reminderStyle);
+
+const section=document.createElement('section');
+section.className='section';
+section.id='reminders';
+section.innerHTML=`
+<div class="wrap">
+ <div class="section-head">
+  <small>وَقْتُكَ أَمَانَة</small>
+  <h2>مركز التذكيرات</h2>
+  <p>نظّم أوقات وردك اليومي واختر التذكيرات المناسبة لك</p>
+ </div>
+ <div class="reminder-grid">
+  <div class="reminder-card">
+   <h3>🌅 أذكار الصباح</h3>
+   <p>وقت مقترح تختاره بنفسك</p>
+   <label class="reminder-switch"><input type="checkbox" id="remMorningOn"> تفعيل هذا التذكير</label>
+   <input class="reminder-time" type="time" id="remMorningTime" value="07:00">
+  </div>
+  <div class="reminder-card">
+   <h3>📖 ورد القرآن</h3>
+   <p>خصص وقتًا لقراءة وردك</p>
+   <label class="reminder-switch"><input type="checkbox" id="remQuranOn"> تفعيل هذا التذكير</label>
+   <input class="reminder-time" type="time" id="remQuranTime" value="12:00">
+  </div>
+  <div class="reminder-card">
+   <h3>🌙 أذكار المساء</h3>
+   <p>تذكير لطيف في نهاية اليوم</p>
+   <label class="reminder-switch"><input type="checkbox" id="remEveningOn"> تفعيل هذا التذكير</label>
+   <input class="reminder-time" type="time" id="remEveningTime" value="17:00">
+  </div>
+ </div>
+ <div class="reminder-card">
+  <h3>🔔 إعداد الإشعارات</h3>
+  <p class="reminder-status">الإشعارات اختيارية. التذكيرات تعمل أثناء فتح الموقع، ولا نضمن وصولها بعد إغلاقه.</p>
+  <button class="reminder-action" id="remPermission">السماح بإشعارات المتصفح</button>
+  <button class="reminder-action" id="remSave">حفظ إعداداتي</button>
+  <p class="reminder-status" id="remStatus" aria-live="polite">إعداداتك محفوظة على هذا الجهاز عند الضغط على حفظ.</p>
+ </div>
+</div>`;
+document.querySelector('footer')?.before(section);
+
+const nav=document.querySelector('#navLinks');
+if(nav && !nav.querySelector('a[href="#reminders"]')){
+ const a=document.createElement('a');
+ a.href='#reminders';
+ a.textContent='🔔 مركز التذكيرات';
+ nav.append(a);
+}
+
+const ids=['Morning','Quran','Evening'];
+const defaults={Morning:{on:false,time:'07:00'},Quran:{on:false,time:'12:00'},Evening:{on:false,time:'17:00'}};
+const key='ramadanReminderSettings';
+function getSettings(){
+ try{return {...defaults,...JSON.parse(localStorage.getItem(key)||'{}')}}
+ catch(e){return {...defaults}}
+}
+function loadSettings(){
+ const data=getSettings();
+ ids.forEach(id=>{
+  const item=data[id]||defaults[id];
+  document.getElementById('rem'+id+'On').checked=!!item.on;
+  document.getElementById('rem'+id+'Time').value=item.time||defaults[id].time;
+ });
+}
+function saveSettings(){
+ const data={};
+ ids.forEach(id=>{
+  data[id]={
+   on:document.getElementById('rem'+id+'On').checked,
+   time:document.getElementById('rem'+id+'Time').value
+  };
+ });
+ try{localStorage.setItem(key,JSON.stringify(data));}
+ catch(e){
+  document.getElementById('remStatus').textContent='تعذر الحفظ على هذا الجهاز.';
+  return;
+ }
+ document.getElementById('remStatus').textContent='تم حفظ إعدادات التذكيرات بنجاح ✓';
+}
+document.getElementById('remSave').addEventListener('click',saveSettings);
+document.getElementById('remPermission').addEventListener('click',async()=>{
+ const status=document.getElementById('remStatus');
+ if(!('Notification' in window)){
+  status.textContent='المتصفح لا يدعم إشعارات النظام. يمكنك استخدام التذكيرات داخل الموقع.';
+  return;
+ }
+ try{
+  const permission=await Notification.requestPermission();
+  status.textContent=permission==='granted'?'تم السماح بالإشعارات. ستعمل التذكيرات أثناء فتح الموقع.': 'لم يتم السماح بالإشعارات. يمكنك تغيير الإذن من إعدادات المتصفح.';
+ }catch(e){
+  status.textContent='تعذر طلب الإذن من المتصفح.';
+ }
+});
+loadSettings();
+
+const labels={Morning:'حان وقت أذكار الصباح 🌅',Quran:'حان وقت ورد القرآن 📖',Evening:'حان وقت أذكار المساء 🌙'};
+function checkReminders(){
+ const now=new Date();
+ const date=now.getFullYear()+'-'+(now.getMonth()+1)+'-'+now.getDate();
+ const current=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ const data=getSettings();
+ ids.forEach(id=>{
+  const item=data[id]||defaults[id];
+  if(!item.on||item.time!==current)return;
+  const sentKey='ramadanReminderSent_'+date+'_'+id;
+  if(localStorage.getItem(sentKey)==='1')return;
+  try{localStorage.setItem(sentKey,'1')}catch(e){}
+  if('Notification' in window && Notification.permission==='granted'){
+   try{new Notification('رمضان | بداية التغيير',{body:labels[id]})}catch(e){}
+  }else{
+   const status=document.getElementById('remStatus');
+   if(status)status.textContent=labels[id]+' — افتح إعدادات الإشعارات للسماح بإشعار النظام.';
+  }
+ });
+}
+setInterval(checkReminders,15000);
+})();
+
 // نظام الصفحات المستقلة داخل الموقع
 (function(){
 const pageSections=Array.from(document.querySelectorAll('main section, body > section'));
@@ -638,7 +791,8 @@ thanks:'شكر وتقدير لميس أسراء فهيم',
 quiz:'اختبر معلوماتك',
 challenge:'تحدي 30 يومًا',
 journal:'مفكرتي الرمضانية',
-sharecards:'بطاقات المشاركة'
+sharecards:'بطاقات المشاركة',
+reminders:'مركز التذكيرات'
 };
 
 const oldButton=document.getElementById('pageBackButton');
@@ -655,6 +809,7 @@ style.textContent='.page-hidden{display:none!important}';
 document.head.appendChild(style);
 
 function showPage(id,push){
+if(id==='dashboard' && typeof updateDashboard==='function')updateDashboard();
 if(id!=='home'&&!pageSections.some(s=>s.id===id))id='home';
 
 pageSections.forEach(section=>{
