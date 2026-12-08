@@ -864,6 +864,83 @@ setInterval(checkReminders,15000);
 
 // نظام الصفحات المستقلة داخل الموقع
 (function(){
+
+// ramadan-settings-v1: الإعدادات الشخصية
+const settingsPage=document.createElement('section');
+settingsPage.id='settings';
+settingsPage.className='section';
+settingsPage.innerHTML=`
+<div class="wrap">
+ <div class="section-head">
+  <small>تَخْصِيصُ تَجْرِبَتِكَ</small>
+  <h2>⚙️ إعداداتي الشخصية</h2>
+  <p>خصص تجربتك واحفظ اختياراتك على جهازك</p>
+ </div>
+ <div class="extra-panel">
+  <h3>👤 الملف الشخصي</h3>
+  <label for="ramadanUserName">اسمك</label>
+  <input id="ramadanUserName" maxlength="30" placeholder="اكتب اسمك هنا"
+   style="width:100%;padding:13px;border-radius:12px;border:1px solid #c9a45c;background:#101b2d;color:white;margin:12px 0">
+  <p id="ramadanWelcome" style="color:#f0d38c"></p>
+ </div>
+ <div class="extra-panel">
+  <h3>🎨 المظهر</h3>
+  <p>اختر المظهر المناسب لك</p>
+  <button id="ramadanTheme" class="reminder-action" type="button">☀️ تفعيل الوضع النهاري</button>
+  <p id="ramadanThemeStatus" class="reminder-status"></p>
+ </div>
+ <div class="extra-panel">
+  <h3>💾 حفظ الإعدادات</h3>
+  <button id="ramadanSettingsSave" class="reminder-action" type="button">حفظ إعداداتي</button>
+  <p id="ramadanSettingsStatus" class="reminder-status" aria-live="polite"></p>
+ </div>
+</div>`;
+
+document.querySelector('footer')?.before(settingsPage);
+
+const settingsStyle=document.createElement('style');
+settingsStyle.textContent=`
+body.light-mode{background:#f3f0e8!important;color:#172033!important}
+body.light-mode .topbar{background:#f8f6f0!important;border-bottom:1px solid #c9a45c}
+body.light-mode .extra-panel,
+body.light-mode .dash-card,
+body.light-mode .reminder-card{background:linear-gradient(145deg,#fff,#e9e4d8)!important;color:#172033!important;border-color:#c9a45c!important}
+body.light-mode .extra-panel p,
+body.light-mode .dash-note,
+body.light-mode .reminder-status{color:#475569!important}
+body.light-mode .extra-panel input{background:#fff!important;color:#172033!important}
+body.light-mode .section-head p{color:#475569!important}
+`;
+document.head.appendChild(settingsStyle);
+
+const nameInput=document.getElementById('ramadanUserName');
+const themeButton=document.getElementById('ramadanTheme');
+
+function applyRamadanTheme(){
+ const light=localStorage.getItem('ramadanTheme')==='light';
+ document.body.classList.toggle('light-mode',light);
+ themeButton.textContent=light?'🌙 تفعيل الوضع الليلي':'☀️ تفعيل الوضع النهاري';
+ document.getElementById('ramadanThemeStatus').textContent=light?'المظهر الحالي: نهاري':'المظهر الحالي: ليلي';
+}
+applyRamadanTheme();
+
+nameInput.value=localStorage.getItem('ramadanUserName')||'';
+function saveRamadanSettings(){
+ const name=nameInput.value.trim().slice(0,30);
+ localStorage.setItem('ramadanUserName',name);
+ document.getElementById('ramadanWelcome').textContent=name?'أهلًا بك يا '+name+' 🌙':'يمكنك إضافة اسمك في أي وقت';
+ document.getElementById('ramadanSettingsStatus').textContent='تم حفظ إعداداتك على هذا الجهاز بنجاح ✓';
+}
+saveRamadanSettings();
+
+themeButton.addEventListener('click',()=>{
+ localStorage.setItem('ramadanTheme',document.body.classList.contains('light-mode')?'dark':'light');
+ applyRamadanTheme();
+});
+
+document.getElementById('ramadanSettingsSave').addEventListener('click',saveRamadanSettings);
+nameInput.addEventListener('keydown',e=>{if(e.key==='Enter')saveRamadanSettings();});
+
 const pageSections=Array.from(document.querySelectorAll('main section, body > section'));
 const titles={
 home:'الرئيسية',
@@ -880,7 +957,8 @@ quiz:'اختبر معلوماتك',
 challenge:'تحدي 30 يومًا',
 journal:'مفكرتي الرمضانية',
 sharecards:'بطاقات المشاركة',
-reminders:'مركز التذكيرات'
+reminders:'مركز التذكيرات',
+settings:'إعداداتي الشخصية'
 };
 
 const oldButton=document.getElementById('pageBackButton');
@@ -1068,6 +1146,7 @@ if ('serviceWorker' in navigator) {
   ['journal','📝','مفكرتي الرمضانية'],
   ['sharecards','📲','بطاقات المشاركة'],
   ['reminders','🔔','مركز التذكيرات'],
+ ['settings','⚙️','إعداداتي الشخصية'],
   ['thanks','💛','شكر وتقدير']
  ];
  items.forEach(([id,icon,label])=>{
