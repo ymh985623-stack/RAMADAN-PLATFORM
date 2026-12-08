@@ -396,6 +396,94 @@ extraDashCards.innerHTML=`
  </div>`;
 dashboardSection.querySelector('.wrap')?.append(extraDashCards);
 
+// ramadan-insights-v1: الشارات والإحصائيات الأسبوعية
+const insightsPanel=document.createElement('div');
+insightsPanel.className='extra-panel';
+insightsPanel.id='ramadanInsights';
+insightsPanel.innerHTML=`
+ <h3>🏆 مركز الشارات والإنجازات</h3>
+ <p style="color:#cbd5e1;line-height:1.8">شارات تشجيعية لمتابعة أهدافك وتنظيم تقدمك، وليست مقياسًا لقيمة العبادة.</p>
+ <div id="ramadanBadges" class="extra-grid"></div>
+ <h3 style="margin-top:25px">📊 إحصائيات آخر 7 أيام</h3>
+ <div id="ramadanWeek" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;min-height:150px"></div>
+ <p id="ramadanWeekNote" style="color:#cbd5e1;text-align:center;margin-top:12px"></p>
+`;
+dashboardSection.querySelector('.wrap')?.append(insightsPanel);
+
+function updateRamadanInsights(){
+ const tasks=[...document.querySelectorAll('#checklist input[data-task]')];
+ const prayers=[...document.querySelectorAll('[data-prayer]')];
+ const deeds=[...document.querySelectorAll('[data-deed]')];
+ const doneTasks=tasks.filter(x=>x.checked).length;
+ const donePrayers=prayers.filter(x=>x.checked).length;
+ const doneDeeds=deeds.filter(x=>x.checked).length;
+ const pages=Math.max(0,Math.min(604,Number(localStorage.getItem('ramadanKhatmaPage'))||0));
+ const tasbih=Math.max(0,Number(localStorage.getItem('ramadanTasbih'))||0);
+ const pct=(n,t)=>t?Math.round(n/t*100):0;
+ const score=Math.round((pct(doneTasks,tasks.length)+pct(donePrayers,5)+pct(doneDeeds,6)+pct(pages,604))/4);
+ const now=new Date();
+ const key=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
+
+ let history={};
+ try{history=JSON.parse(localStorage.getItem('ramadanWeeklyStats')||'{}')||{};}catch(e){}
+ history[key]={score,tasks:doneTasks,prayers:donePrayers,deeds:doneDeeds,pages,tasbih};
+ const dates=Object.keys(history).sort().slice(-7);
+ const clean={};
+ dates.forEach(d=>clean[d]=history[d]);
+ localStorage.setItem('ramadanWeeklyStats',JSON.stringify(clean));
+
+ const earned=[
+  ['📋','إنجاز المهام','إكمال كل المهام اليومية',tasks.length>0&&doneTasks===tasks.length],
+  ['🕌','متابعة الصلوات','تسجيل الصلوات الخمس',donePrayers>=5],
+  ['📖','الختمة','إكمال 604 صفحة',pages>=604],
+  ['📿','المسبّح','الوصول إلى 100 تسبيحة',tasbih>=100],
+  ['🌟','خطوة مستمرة','تحقيق تقدم في مهام اليوم',score>0]
+ ];
+ let unlocked=[];
+ try{unlocked=JSON.parse(localStorage.getItem('ramadanUnlockedBadges')||'[]')||[];}catch(e){}
+ earned.forEach((b,i)=>{if(b[3]&&!unlocked.includes(i))unlocked.push(i);});
+ localStorage.setItem('ramadanUnlockedBadges',JSON.stringify(unlocked));
+
+ const badgeBox=document.getElementById('ramadanBadges');
+ if(badgeBox)badgeBox.innerHTML=earned.map((b,i)=>`
+  <div style="background:linear-gradient(145deg,#1b2b43,#101b2d);border:1px solid ${unlocked.includes(i)?'#d8b66d':'#64748b55'};border-radius:14px;padding:15px;text-align:center">
+   <div style="font-size:30px">${unlocked.includes(i)?b[0]:'🔒'}</div>
+   <strong style="display:block;color:${unlocked.includes(i)?'#f0d38c':'#cbd5e1'};margin:7px 0">${b[1]}</strong>
+   <small style="color:#cbd5e1">${unlocked.includes(i)?'تم فتح الشارة':b[2]}</small>
+  </div>`).join('');
+
+ const week=document.getElementById('ramadanWeek');
+ if(week){
+  const labels=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const days=[];
+  for(let i=6;i>=0;i--){
+   const d=new Date(now);
+   d.setDate(now.getDate()-i);
+   const k=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+   days.push({key:k,label:labels[d.getDay()],data:clean[k]});
+  }
+  week.innerHTML=days.map(d=>{
+   const value=d.data?d.data.score:0;
+   return `<div style="text-align:center;min-width:0">
+    <div style="font-size:11px;color:#f0d38c;margin-bottom:5px">${d.data?value+'%':'—'}</div>
+    <div style="height:95px;background:#26364d;border-radius:8px;display:flex;align-items:end;overflow:hidden">
+     <div style="height:${value}%;width:100%;background:linear-gradient(0deg,#a77b35,#f0d38c);border-radius:7px 7px 0 0"></div>
+    </div>
+    <div style="font-size:10px;color:#cbd5e1;margin-top:6px">${d.label}</div>
+   </div>`;
+  }).join('');
+ }
+ const note=document.getElementById('ramadanWeekNote');
+ if(note)note.textContent='متوسط متابعة اليوم: '+score+'% — تُسجّل الأيام عند تحديث تقدمك.';
+}
+
+const originalDashboardUpdate=updateDashboard;
+updateDashboard=function(){
+ originalDashboardUpdate();
+ updateRamadanInsights();
+};
+
+
 
 const dashboardLink=document.createElement('a');
 dashboardLink.href='#dashboard';
