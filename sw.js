@@ -1,5 +1,5 @@
 
-const CACHE = 'ramadan-platform-v5';
+const CACHE = 'ramadan-platform-v6';
 const FILES = ['./','./index.html','./manifest.json','./icon.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
