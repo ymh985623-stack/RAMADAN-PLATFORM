@@ -1275,18 +1275,7 @@ if ('serviceWorker' in navigator) {
 </section>
 
 
-<!-- DIRECTORATE-SHOWCASE-V1 -->
-<style>
-#directorateShowcase{margin:35px auto;padding:24px;max-width:1100px;
-direction:rtl;color:#f5f0df;background:linear-gradient(145deg,#101d32,#182943);
-border:1px solid #b99450;border-radius:22px;box-shadow:0 12px 35px #0003}
-#directorateShowcase h2{color:#e8c77f;margin:0 0 12px}
-#directorateShowcase .ds-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px;margin-top:18px}
-#directorateShowcase .ds-card{padding:17px;border:1px solid #b994504d;border-radius:15px;background:#ffffff09}
-#directorateShowcase .ds-card h3{color:#e8c77f;margin:0 0 9px;font-size:17px}
-#directorateShowcase p{line-height:1.9;margin:7px 0}
-#directorateShowcase .ds-note{color:#e8c77f;font-size:13px}
-</style>
+
 
 
 
@@ -1294,20 +1283,22 @@ border:1px solid #b99450;border-radius:22px;box-shadow:0 12px 35px #0003}
 <style>
 #dailySurprise{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:18px;background:#020817dd;backdrop-filter:blur(9px)}
 #dailySurprise.show{display:grid;animation:dsFade .35s ease}
-#dailySurprise .ds-card{position:relative;overflow:hidden;width:min(440px,100%);padding:30px 22px;text-align:center;border:1px solid #d9b96e;border-radius:25px;background:linear-gradient(145deg,#101e35,#07101f);box-shadow:0 0 45px #d5ad5540;color:#fff}
+#dailySurprise .ds-card{position:relative;overflow:hidden;width:min(440px,100%);padding:30px 22px;text-align:center;border:2px solid #d9b96e;border-radius:25px;background:radial-gradient(circle at top,#29200e,#090909 65%);box-shadow:0 0 55px #d5ad5570, inset 0 0 25px #d5ad5510;color:#fff}
 #dailySurprise .ds-star{font-size:42px;animation:dsGlow 2s infinite alternate}
-#dailySurprise h2{color:#e8c879;margin:12px 0}
+#dailySurprise h2{color:#f4d58a;margin:12px 0;font-size:27px;text-shadow:0 0 15px #d5ad5570}
+#dailySurprise .ds-vip{display:inline-block;margin:8px auto;padding:5px 15px;border:1px solid #d9b96e;border-radius:30px;color:#f4d58a;letter-spacing:3px;font-size:11px;font-weight:900}
 #dailySurprise p{line-height:2;color:#f4e9ce;font-size:17px}
 #dailySurprise .ds-btn{border:0;border-radius:13px;padding:12px 19px;margin:7px;background:linear-gradient(135deg,#f1d58c,#b98a3e);color:#101827;font-weight:bold}
 #dailySurprise .ds-close{position:absolute;left:12px;top:10px;background:none;border:0;color:#fff;font-size:25px}
 @keyframes dsFade{from{opacity:0}to{opacity:1}}
 @keyframes dsGlow{from{filter:drop-shadow(0 0 3px #d9b96e)}to{filter:drop-shadow(0 0 17px #f4d98c)}}
 </style>
-<div id="dailySurprise" role="dialog" aria-modal="true" aria-label="مفاجأة اليوم">
+<div id="dailySurprise" role="dialog" aria-modal="true" aria-label="مفاجأة VIP">
  <div class="ds-card">
   <button class="ds-close" id="dsClose" aria-label="إغلاق">×</button>
   <div class="ds-star">✦ 🌙 ✦</div>
-  <h2>مفاجأة اليوم</h2>
+  <div class="ds-vip">VIP • EXCLUSIVE</div>
+  <h2>مفاجأة VIP</h2>
   <p id="dsMessage">كل يوم فرصة جديدة تقترب فيها من الله بخطوة صغيرة.</p>
   <button class="ds-btn" id="dsReveal">🎁 اكشف مفاجأتك</button>
   <button class="ds-btn" id="dsShare">📲 شارك المفاجأة</button>
