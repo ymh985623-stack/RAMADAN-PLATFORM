@@ -1348,4 +1348,104 @@ if ('serviceWorker' in navigator) {
 })();
 </script>
 
+
+<!-- RAMADAN-CINEMATIC-PORTAL-V1 -->
+<style>
+#ramadanPortal{
+ position:fixed;inset:0;z-index:100000;display:none;place-items:center;
+ overflow:hidden;padding:25px;direction:rtl;color:#fff;
+ background:radial-gradient(ellipse at 50% 35%,#263653 0%,#101b30 48%,#050914 100%);
+}
+#ramadanPortal.active{display:grid;animation:rpAppear .9s ease both}
+#ramadanPortal:before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background-image:radial-gradient(2px 2px at 12% 18%,#f5d98c 99%,transparent),
+ radial-gradient(2px 2px at 80% 13%,#fff 99%,transparent),
+ radial-gradient(1px 1px at 35% 70%,#f5d98c 99%,transparent),
+ radial-gradient(2px 2px at 90% 75%,#fff 99%,transparent),
+ radial-gradient(1px 1px at 65% 32%,#fff 99%,transparent);
+ background-size:310px 250px;opacity:.8;animation:rpStars 12s linear infinite;
+}
+#ramadanPortal .rp-content{
+ position:relative;z-index:2;width:min(950px,100%);min-height:490px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;padding:55px 25px;border:1px solid #d9b96e88;
+ border-radius:35px;background:linear-gradient(145deg,#ffffff0c,#ffffff02);
+ box-shadow:0 25px 100px #0008,inset 0 0 55px #d9b96e0b;
+}
+#ramadanPortal .rp-arch{
+ position:absolute;inset:15px;pointer-events:none;border:1px solid #d9b96e35;
+ border-radius:240px 240px 25px 25px;
+}
+#ramadanPortal .rp-moon{
+ font-size:clamp(65px,10vw,105px);line-height:1.2;
+ color:#f5d98c;text-shadow:0 0 25px #eac76c99;
+ animation:rpFloat 4s ease-in-out infinite;
+}
+#ramadanPortal .rp-lanterns{
+ position:absolute;top:15px;left:7%;right:7%;
+ display:flex;justify-content:space-between;font-size:clamp(25px,4vw,42px);
+}
+#ramadanPortal .rp-lanterns span{animation:rpFloat 3s ease-in-out infinite}
+#ramadanPortal .rp-lanterns span:nth-child(2){animation-delay:1s}
+#ramadanPortal .rp-lanterns span:nth-child(3){animation-delay:1.7s}
+#ramadanPortal .rp-kicker{color:#e7c879;letter-spacing:4px;font-size:13px;margin-top:16px}
+#ramadanPortal h1{
+ margin:15px 0 8px;font-size:clamp(30px,5.5vw,58px);
+ color:#f3d58d;text-shadow:0 3px 25px #d6ad5555;font-weight:900;
+}
+#ramadanPortal .rp-subtitle{font-size:clamp(15px,2vw,20px);color:#eee5d1;line-height:2}
+#ramadanPortal .rp-enter{
+ margin-top:28px;padding:16px 38px;border:1px solid #fff0c0;
+ border-radius:50px;background:linear-gradient(120deg,#f5dfa1,#b58a43);
+ color:#172033;font-size:17px;font-weight:900;cursor:pointer;
+ box-shadow:0 8px 35px #d6ad5550;transition:transform .25s,box-shadow .25s;
+}
+#ramadanPortal .rp-enter:hover{transform:translateY(-4px);box-shadow:0 12px 45px #d6ad5580}
+#ramadanPortal .rp-footer{margin-top:25px;color:#c8b98f;font-size:12px;letter-spacing:2px}
+@keyframes rpAppear{from{opacity:0}to{opacity:1}}
+@keyframes rpFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes rpStars{from{transform:translateY(0)}to{transform:translateY(-80px)}}
+@media(max-width:600px){
+ #ramadanPortal{padding:12px}
+ #ramadanPortal .rp-content{min-height:480px;padding:65px 15px 35px;border-radius:25px}
+ #ramadanPortal .rp-arch{border-radius:160px 160px 18px 18px}
+ #ramadanPortal .rp-lanterns{top:12px;left:5%;right:5%}
+ #ramadanPortal .rp-enter{width:90%;padding:15px 12px}
+ #ramadanPortal .rp-kicker{letter-spacing:2px}
+}
+@media(prefers-reduced-motion:reduce){
+ #ramadanPortal *,#ramadanPortal:before{animation:none!important;transition:none!important}
+}
+</style>
+<div id="ramadanPortal" aria-hidden="true">
+ <div class="rp-content">
+  <div class="rp-arch"></div>
+  <div class="rp-lanterns"><span>🏮</span><span>✨</span><span>🏮</span></div>
+  <div class="rp-moon">☾</div>
+  <div class="rp-kicker">✦ أَهْلًا بِكَ فِي رِحَابِ رَمَضَان ✦</div>
+  <h1>رَمَضَان | بداية التغيير</h1>
+  <div class="rp-subtitle">رحلة إيمانية لقلب أقرب إلى الله</div>
+  <button class="rp-enter" id="ramadanPortalEnter">ابدأ رحلتك الإيمانية ✨</button>
+  <div class="rp-footer">نورٌ في القلب • أثرٌ في الحياة</div>
+ </div>
+</div>
+<script>
+(function(){
+ const portal=document.getElementById('ramadanPortal');
+ const enter=document.getElementById('ramadanPortalEnter');
+ if(!portal||!enter)return;
+ function openPortal(){portal.classList.add('active');portal.setAttribute('aria-hidden','false')}
+ function closePortal(){
+  try{localStorage.setItem('ramadanPortalSeen','yes')}catch(e){}
+  portal.classList.remove('active');
+  portal.setAttribute('aria-hidden','true');
+ }
+ enter.addEventListener('click',closePortal);
+ try{
+  if(localStorage.getItem('ramadanPortalSeen')!=='yes')setTimeout(openPortal,350);
+ }catch(e){setTimeout(openPortal,350)}
+})();
+</script>
+
 </body></html>
