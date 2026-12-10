@@ -1449,56 +1449,6 @@ if ('serviceWorker' in navigator) {
 </script>
 
 
-<!-- RAMADAN-5000-GOAL-V1 -->
-<style>
-.r5k{margin:28px auto;padding:25px 18px;max-width:850px;text-align:center;
-border:1px solid #c9a85b;border-radius:24px;
-background:radial-gradient(circle at top,#26334b,#090f1d 70%);
-box-shadow:0 12px 35px #0008;color:#fff;position:relative;overflow:hidden}
-.r5k:before{content:"";position:absolute;inset:7px;border:1px solid #c9a85b55;border-radius:18px;pointer-events:none}
-.r5k-tag{color:#e6c77e;letter-spacing:3px;font-size:11px}
-.r5k h2{color:#f0d38c;margin:12px 0;font-size:clamp(21px,5vw,30px)}
-.r5k-number{font-size:clamp(48px,12vw,76px);font-weight:900;line-height:1.2;
-background:linear-gradient(90deg,#fff1bd,#d4a94f,#fff1bd);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.r5k p{color:#d5d9e2;line-height:1.9;margin:8px auto;max-width:560px}
-.r5k-btn{border:0;border-radius:30px;padding:12px 24px;margin-top:12px;
-background:linear-gradient(135deg,#f3dc9b,#b88b39);color:#172033;
-font-weight:800;font-size:15px;cursor:pointer}
-.r5k-note{font-size:11px!important;color:#aeb8c8!important}
-@media(max-width:600px){.r5k{margin:20px 10px;padding:22px 13px}}
-</style>
-<section class="r5k" id="ramadan5000Goal">
- <div class="r5k-tag">✦ OUR NEXT MILESTONE ✦</div>
- <h2>هدفنا نوصل رسالتنا لـ</h2>
- <div class="r5k-number">5000+</div>
- <p>خمسة آلاف شخص وأكثر… نشاركهم رحلة إيمانية وننشر بينهم الخير والمعرفة.</p>
- <button class="r5k-btn" id="ramadanShareGoal">شارك المنصة وانشر الخير ✨</button>
- <p class="r5k-note">هذا رقم مستهدف للمشروع وليس إحصائية للزيارات الفعلية.</p>
- <p id="ramadanShareStatus" aria-live="polite"></p>
-</section>
-<script>
-(function(){
- const btn=document.getElementById('ramadanShareGoal');
- const status=document.getElementById('ramadanShareStatus');
- if(!btn||btn.dataset.ready)return;
- btn.dataset.ready='yes';
- btn.addEventListener('click',async function(){
-  const data={title:'رمضان | بداية التغيير',
-   text:'انضم لرحلة إيمانية لقلب أقرب إلى الله 🌙',
-   url:location.href};
-  try{
-   if(navigator.share) await navigator.share(data);
-   else if(navigator.clipboard){
-    await navigator.clipboard.writeText(data.text+' '+data.url);
-    status.textContent='تم نسخ رابط المنصة، شاركه مع أصدقائك ✨';
-   }else status.textContent='انسخ رابط الموقع وشاركه مع أصدقائك.';
-  }catch(e){
-   if(e.name!=='AbortError')status.textContent='يمكنك نسخ رابط الموقع ومشاركته.';
-  }
- });
-})();
-</script>
-<!-- END RAMADAN-5000-GOAL-V1 -->
+
 
 </body></html>
