@@ -1289,4 +1289,72 @@ border:1px solid #b99450;border-radius:22px;box-shadow:0 12px 35px #0003}
 </style>
 
 
+
+<!-- DAILY-SURPRISE-V1 -->
+<style>
+#dailySurprise{position:fixed;inset:0;z-index:99999;display:none;place-items:center;padding:18px;background:#020817dd;backdrop-filter:blur(9px)}
+#dailySurprise.show{display:grid;animation:dsFade .35s ease}
+#dailySurprise .ds-card{position:relative;overflow:hidden;width:min(440px,100%);padding:30px 22px;text-align:center;border:1px solid #d9b96e;border-radius:25px;background:linear-gradient(145deg,#101e35,#07101f);box-shadow:0 0 45px #d5ad5540;color:#fff}
+#dailySurprise .ds-star{font-size:42px;animation:dsGlow 2s infinite alternate}
+#dailySurprise h2{color:#e8c879;margin:12px 0}
+#dailySurprise p{line-height:2;color:#f4e9ce;font-size:17px}
+#dailySurprise .ds-btn{border:0;border-radius:13px;padding:12px 19px;margin:7px;background:linear-gradient(135deg,#f1d58c,#b98a3e);color:#101827;font-weight:bold}
+#dailySurprise .ds-close{position:absolute;left:12px;top:10px;background:none;border:0;color:#fff;font-size:25px}
+@keyframes dsFade{from{opacity:0}to{opacity:1}}
+@keyframes dsGlow{from{filter:drop-shadow(0 0 3px #d9b96e)}to{filter:drop-shadow(0 0 17px #f4d98c)}}
+</style>
+<div id="dailySurprise" role="dialog" aria-modal="true" aria-label="مفاجأة اليوم">
+ <div class="ds-card">
+  <button class="ds-close" id="dsClose" aria-label="إغلاق">×</button>
+  <div class="ds-star">✦ 🌙 ✦</div>
+  <h2>مفاجأة اليوم</h2>
+  <p id="dsMessage">كل يوم فرصة جديدة تقترب فيها من الله بخطوة صغيرة.</p>
+  <button class="ds-btn" id="dsReveal">🎁 اكشف مفاجأتك</button>
+  <button class="ds-btn" id="dsShare">📲 شارك المفاجأة</button>
+  <p style="font-size:12px;color:#c9b98e;margin-bottom:0">رَمَضَان | بداية التغيير</p>
+ </div>
+</div>
+<script>
+(function(){
+ const box=document.getElementById('dailySurprise');
+ if(!box)return;
+ const messages=[
+  'لا تستصغر أي عمل صالح، فقد تكون خطوة صغيرة سببًا في خير كبير.',
+  'اجعل لسانك رطبًا بذكر الله، فالقلب يطمئن بالقرب منه.',
+  'ابدأ من جديد، فباب التوبة والرجوع إلى الله مفتوح.',
+  'ابتسامتك وطيب كلامك ونيتك الصالحة قد تكون عبادة.',
+  'اللهم اجعل القرآن ربيع قلوبنا ونور صدورنا.',
+  'اللهم أعنّا على ذكرك وشكرك وحسن عبادتك.',
+  'أجمل إنجاز في يومك أن تنهيه وأنت أقرب إلى الله.'
+ ];
+ let current=messages[new Date().getDate()%messages.length];
+ const msg=document.getElementById('dsMessage');
+ function close(){box.classList.remove('show')}
+ document.getElementById('dsClose').addEventListener('click',close);
+ document.getElementById('dsReveal').addEventListener('click',()=>{
+   current=messages[Math.floor(Math.random()*messages.length)];
+   msg.textContent=current;
+ });
+ document.getElementById('dsShare').addEventListener('click',async()=>{
+   const text=current+'\\n🌙 رمضان | بداية التغيير';
+   try{
+    if(navigator.share)await navigator.share({title:'مفاجأة اليوم',text});
+    else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('تم نسخ المفاجأة للمشاركة');}
+    else alert(text);
+   }catch(e){}
+ });
+ try{
+  const today=new Date().toLocaleDateString('en-CA');
+  if(localStorage.getItem('dailySurpriseSeen')!==today){
+   setTimeout(()=>{
+    box.classList.add('show');
+    localStorage.setItem('dailySurpriseSeen',today);
+   },1400);
+  }
+ }catch(e){
+  setTimeout(()=>box.classList.add('show'),1400);
+ }
+})();
+</script>
+
 </body></html>
