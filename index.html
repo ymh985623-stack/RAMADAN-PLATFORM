@@ -1225,10 +1225,19 @@ btn.style.display=id==='home'?'none':'block';
 
 if(push)history.pushState({page:id},'',id==='home'?'#home':'#'+id);
 if(id==='home'){
- window.scrollTo({top:0,behavior:'instant'});
+ window.scrollTo({top:0,left:0,behavior:'instant'});
 }else{
  const target=pageSections.find(section=>section.id===id);
- if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+ if(target){
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   const header=document.querySelector('.topbar');
+   const headerStyle=header?getComputedStyle(header):null;
+   const offset=header&&headerStyle&&['fixed','sticky'].includes(headerStyle.position)
+    ?header.getBoundingClientRect().height:0;
+   const top=target.getBoundingClientRect().top+window.pageYOffset-offset-12;
+   window.scrollTo({top:Math.max(0,top),left:0,behavior:'instant'});
+  }));
+ }
 }
 }
 
