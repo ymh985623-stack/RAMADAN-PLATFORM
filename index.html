@@ -1173,7 +1173,7 @@ projectPage.innerHTML=`
 </div>`;
 document.querySelector('footer')?.before(projectPage);
 
-const pageSections=Array.from(document.querySelectorAll('main section, body > section'));
+const pageSections=Array.from(document.querySelectorAll('section.section[id]'));
 const titles={
 home:'الرئيسية',
 prayer:'مواقيت الصلاة',
@@ -1181,6 +1181,7 @@ quran:'القرآن الكريم',
 tasbih:'المسبحة الإلكترونية',
 azkar:'الأذكار والأدعية',
 challenge:'تحدي رمضان',
+journey:'رحلتي الإيمانية',
 lessons:'المحاضرات',
 about:'عن الشيخ',
 names:'أسماء الله الحسنى',
