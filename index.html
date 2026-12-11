@@ -1205,7 +1205,7 @@ btn.style.cssText='position:fixed;bottom:20px;left:20px;z-index:99999;background
 document.body.appendChild(btn);
 
 const style=document.createElement('style');
-style.textContent='.page-hidden{display:none!important}';
+style.textContent='.page-hidden{display:none!important}section.section[id]{scroll-margin-top:100px}';
 document.head.appendChild(style);
 
 function showPage(id,push){
@@ -1224,7 +1224,12 @@ document.title=(titles[id]||'الرئيسية')+' | رمضان بداية الت
 btn.style.display=id==='home'?'none':'block';
 
 if(push)history.pushState({page:id},'',id==='home'?'#home':'#'+id);
-window.scrollTo({top:0,behavior:'instant'});
+if(id==='home'){
+ window.scrollTo({top:0,behavior:'instant'});
+}else{
+ const target=pageSections.find(section=>section.id===id);
+ if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+}
 }
 
 document.addEventListener('click',function(e){
