@@ -253,6 +253,85 @@ h1,h2,h3{
 .jf-card summary{cursor:pointer;color:#f0d38c;font-weight:bold}
 </style>
 
+
+<!-- RAMADAN PREMIUM MOTION SYSTEM -->
+<style id="ramadan-premium-motion">
+:root{
+  --rpm-gold:#d9b568;
+  --rpm-glow:rgba(217,181,104,.32);
+}
+button,a,[role="button"],input,select,textarea{
+  -webkit-tap-highlight-color:transparent;
+}
+button,a,[role="button"]{
+  transition:transform .22s ease,box-shadow .25s ease,
+             filter .25s ease,border-color .25s ease;
+}
+button:active,a:active,[role="button"]:active{
+  transform:scale(.975);
+  filter:brightness(1.13);
+}
+button:focus-visible,a:focus-visible,
+[role="button"]:focus-visible{
+  outline:2px solid var(--rpm-gold);
+  outline-offset:4px;
+}
+.rm-ripple-host{
+  position:relative!important;
+  isolation:isolate;
+  overflow:hidden;
+}
+.rm-click-ripple{
+  position:absolute;
+  z-index:5;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,
+    rgba(255,239,190,.72) 0%,
+    rgba(217,181,104,.32) 38%,
+    rgba(217,181,104,0) 72%);
+  transform:scale(.08);
+  animation:rmRipple .65s ease-out forwards;
+}
+@keyframes rmRipple{
+  to{transform:scale(1);opacity:0}
+}
+section.section:not(.page-hidden){
+  animation:rmPageEnter .46s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes rmPageEnter{
+  from{opacity:0;transform:translateY(13px) scale(.994);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(hover:hover){
+  button:hover,a:hover,[role="button"]:hover{
+    box-shadow:0 5px 22px var(--rpm-glow);
+  }
+  .panel,.extra-panel,.card,.dash-card,.feature-card{
+    transition:transform .28s ease,box-shadow .28s ease,
+               border-color .28s ease;
+  }
+  .panel:hover,.extra-panel:hover,.card:hover,
+  .dash-card:hover,.feature-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 9px 28px rgba(217,181,104,.12);
+    border-color:rgba(217,181,104,.48);
+  }
+}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--rpm-gold)!important;
+  box-shadow:0 0 0 3px rgba(217,181,104,.13)!important;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
+  }
+}
+</style>
+
 </head>
 <body>
 
@@ -1811,6 +1890,41 @@ if ('serviceWorker' in navigator) {
   if($("jfHijri"))$("jfHijri").textContent=fmt.format(new Date());
  }catch(e){if($("jfHijri"))$("jfHijri").textContent="التاريخ الهجري غير مدعوم في هذا المتصفح."}
  render();
+})();
+</script>
+
+
+<!-- RAMADAN PREMIUM MOTION SYSTEM -->
+<script id="ramadan-premium-motion-script">
+(function(){
+  if(window.__ramadanPremiumMotion)return;
+  window.__ramadanPremiumMotion=true;
+
+  document.addEventListener('pointerdown',function(event){
+    const target=event.target.closest('button,a,[role="button"]');
+    if(!target || target.matches(':disabled,[aria-disabled="true"]'))return;
+
+    const rect=target.getBoundingClientRect();
+    if(!rect.width || !rect.height)return;
+
+    target.classList.add('rm-ripple-host');
+
+    const size=Math.max(rect.width,rect.height)*1.8;
+    const ripple=document.createElement('span');
+    ripple.className='rm-click-ripple';
+    ripple.style.width=size+'px';
+    ripple.style.height=size+'px';
+    ripple.style.left=(event.clientX-rect.left-size/2)+'px';
+    ripple.style.top=(event.clientY-rect.top-size/2)+'px';
+
+    target.appendChild(ripple);
+    ripple.addEventListener('animationend',function(){
+      ripple.remove();
+      if(!target.querySelector('.rm-click-ripple')){
+        target.classList.remove('rm-ripple-host');
+      }
+    },{once:true});
+  },{passive:true});
 })();
 </script>
 
