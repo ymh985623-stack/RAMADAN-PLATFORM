@@ -1367,7 +1367,7 @@ projectPage.innerHTML=`
 </div>`;
 document.querySelector('footer')?.before(projectPage);
 
-const pageSections=Array.from(document.querySelectorAll('section.section[id]'));
+const pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
 const titles={
 home:'الرئيسية',
 prayer:'مواقيت الصلاة',
