@@ -1367,7 +1367,7 @@ projectPage.innerHTML=`
 </div>`;
 document.querySelector('footer')?.before(projectPage);
 
-const pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
+let pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
 const titles={
 home:'الرئيسية',
 prayer:'مواقيت الصلاة',
@@ -1407,6 +1407,7 @@ style.textContent='.page-hidden{display:none!important}section.section[id]{scrol
 document.head.appendChild(style);
 
 function showPage(id,push){
+pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
 if(id==='dashboard' && typeof updateDashboard==='function')updateDashboard();
 if(id!=='home'&&!pageSections.some(s=>s.id===id))id='home';
 
@@ -1443,51 +1444,22 @@ document.addEventListener('click',function(e){
 const link=e.target.closest('a[href^="#"]');
 if(!link)return;
 const id=decodeURIComponent(link.getAttribute('href').slice(1));
+pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
 if(!pageSections.some(s=>s.id===id))return;
 e.preventDefault();
 showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
 
-// RAMADAN-HOME-BACK-FIX-V1
-document.addEventListener('click',function(e){
- const back=e.target.closest('#pageBackButton');
- if(!back)return;
+// RAMADAN-HOME-BACK-FIX-V3
+btn.onclick=function(e){
  e.preventDefault();
- e.stopPropagation();
+ pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
  showPage('home',false);
  history.replaceState({page:'home'},'','#home');
  window.scrollTo({top:0,left:0,behavior:'instant'});
-},true);
+};
 
-
-// RAMADAN-HOME-DIRECT-FIX-V2
-btn.addEventListener('click',function(e){
- e.preventDefault();
- e.stopImmediatePropagation();
-
- pageSections.forEach(section=>{
-  section.classList.toggle('page-hidden',section.id!=='home');
- });
-
- const footer=document.querySelector('footer');
- if(footer)footer.classList.remove('page-hidden');
-
- btn.style.display='none';
- document.title='الرئيسية | رمضان بداية التغيير';
-
- history.replaceState({page:'home'},'','#home');
-
- window.scrollTo({top:0,left:0,behavior:'instant'});
-},false);
-
-btn.addEventListener('click',function(e){
-e.preventDefault();
-e.stopPropagation();
-showPage('home',false);
-history.replaceState({page:'home'},'','#home');
-window.scrollTo({top:0,left:0,behavior:'instant'});
-});
 window.addEventListener('popstate',()=>{
 showPage(location.hash.slice(1)||'home',false);
 });
