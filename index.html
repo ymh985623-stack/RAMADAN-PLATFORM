@@ -639,7 +639,159 @@ namesSection.className='section';
 namesSection.id='names';
 namesSection.innerHTML='<div class="wrap"><div class="section-head"><small>أَسْمَاءُ اللهِ الْحُسْنَى</small><h2>ولله الأسماء الحسنى</h2><p>تعرّف على أسماء الله الحسنى وتأمل معانيها</p></div><div id="namesGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px"></div></div>';
 document.querySelector('footer')?.before(namesSection) || document.body.append(namesSection);
-allahNames.forEach((name,i)=>{let card=document.createElement('div');card.style.cssText='padding:18px 10px;text-align:center;border:1px solid #b9954b66;border-radius:14px;background:#111a2b;color:#e8c778;font-size:17px';card.textContent=(i+1)+' ـ '+name;document.querySelector('#namesGrid').append(card)});
+const allahMeanings = {
+'الرحمن':'واسع الرحمة، الذي وسعت رحمته جميع خلقه.',
+'الرحيم':'كثير الرحمة بعباده، يرحم من يشاء.',
+'الملك':'المالك المتصرف في جميع خلقه وأمره.',
+'القدوس':'المنزه عن كل نقص وعيب.',
+'السلام':'السالم من كل نقص، ومنه السلام والأمان.',
+'المؤمن':'الذي يؤمّن عباده ويصدق وعده ورسله.',
+'المهيمن':'الرقيب الحافظ لكل شيء.',
+'العزيز':'الغالب الذي لا يُغلب، صاحب العزة الكاملة.',
+'الجبار':'العظيم القاهر، وجابر كسر عباده.',
+'المتكبر':'المتعالي عن صفات الخلق ونقائصهم.',
+'الخالق':'الذي أوجد جميع المخلوقات.',
+'البارئ':'الذي خلق الخلق وأوجدهم على ما أراد.',
+'المصور':'الذي أعطى كل مخلوق صورته وهيئته.',
+'الغفار':'كثير المغفرة، يستر ذنوب عباده ويغفرها.',
+'القهار':'الذي قهر جميع المخلوقات بقدرته.',
+'الوهاب':'كثير العطاء، يهب لعباده من فضله.',
+'الرزاق':'الذي يتولى أرزاق جميع خلقه.',
+'الفتاح':'الذي يفتح أبواب الخير والرحمة ويحكم بين عباده.',
+'العليم':'الذي لا يخفى عليه شيء في الأرض ولا في السماء.',
+'القابض':'الذي يقبض بحكمته ما يشاء.',
+'الباسط':'الذي يبسط فضله ورزقه ورحمته لمن يشاء.',
+'الخافض':'الذي يخفض من يشاء بحكمته وعدله.',
+'الرافع':'الذي يرفع من يشاء من عباده.',
+'المعز':'الذي يمنح العزة لمن يشاء.',
+'المذل':'الذي يذل من يشاء بعدله وحكمته.',
+'السميع':'الذي يسمع جميع الأصوات والدعوات.',
+'البصير':'الذي يرى كل شيء ولا يخفى عليه شيء.',
+'الحكم':'الذي يحكم بين عباده بالحق والعدل.',
+'العدل':'الذي لا يظلم أحدًا، وكل أحكامه عدل.',
+'اللطيف':'الذي يصل إحسانه إلى عباده بطرق خفية، وهو العالم بدقائق الأمور.',
+'الخبير':'العالم ببواطن الأمور ودقائقها.',
+'الحليم':'الذي لا يعجل بالعقوبة مع قدرته.',
+'العظيم':'الذي له العظمة والكمال المطلق.',
+'الغفور':'الذي يغفر الذنوب ويسترها.',
+'الشكور':'الذي يثيب على العمل القليل بالثواب الكثير.',
+'العلي':'الذي له العلو المطلق في ذاته وقدره وقهره.',
+'الكبير':'الذي كل شيء دونه، وله الكبرياء والعظمة.',
+'الحفيظ':'الذي يحفظ خلقه وأعمالهم.',
+'المقيت':'الذي يوصل الأقوات والأرزاق إلى خلقه.',
+'الحسيب':'الكافي لعباده، والمحاسب لهم على أعمالهم.',
+'الجليل':'صاحب العظمة والكبرياء.',
+'الكريم':'كثير الخير والعطاء والإحسان.',
+'الرقيب':'المطلع على كل شيء، لا يغيب عنه شيء.',
+'المجيب':'الذي يجيب دعاء من دعاه بحكمته.',
+'الواسع':'الذي وسع علمه ورحمته وفضله كل شيء.',
+'الحكيم':'الذي يضع الأمور في مواضعها، وكل أفعاله لحكمة.',
+'الودود':'المحب لعباده المؤمنين، والمستحق لمحبتهم.',
+'المجيد':'العظيم كثير الإحسان والشرف.',
+'الباعث':'الذي يبعث الخلق بعد الموت.',
+'الشهيد':'المطلع على كل شيء والشاهد على أعمال عباده.',
+'الحق':'الثابت الذي لا شك في وجوده ولا في وعده.',
+'الوكيل':'الذي تُفوّض إليه الأمور، وهو كافٍ لمن توكل عليه.',
+'القوي':'صاحب القوة الكاملة التي لا يلحقها ضعف.',
+'المتين':'شديد القوة، الذي لا يعجزه شيء.',
+'الولي':'ناصر المؤمنين ومتولي شؤون عباده.',
+'الحميد':'المستحق للحمد والثناء في كل حال.',
+'المحصي':'الذي أحاط بكل شيء علمًا وعددًا.',
+'المبدئ':'الذي بدأ خلق الأشياء من غير مثال سابق.',
+'المعيد':'الذي يعيد الخلق بعد موتهم.',
+'المحيي':'الذي يهب الحياة لمن يشاء.',
+'المميت':'الذي يقدّر الموت على خلقه.',
+'الحي':'الذي له الحياة الكاملة التي لا يسبقها عدم ولا يلحقها زوال.',
+'القيوم':'القائم بنفسه، المقيم لشؤون جميع خلقه.',
+'الواجد':'الغني الذي لا يعوزه شيء، ولا يفوته شيء.',
+'الماجد':'صاحب المجد والشرف والكمال.',
+'الواحد':'المنفرد الذي لا شريك له.',
+'الصمد':'السيد الكامل الذي تقصده الخلائق في حوائجها.',
+'القادر':'الذي يقدر على كل شيء.',
+'المقتدر':'كامل القدرة، لا يعجزه شيء.',
+'المقدم':'الذي يقدم من يشاء بحكمته.',
+'المؤخر':'الذي يؤخر من يشاء بحكمته.',
+'الأول':'الذي ليس قبله شيء.',
+'الآخر':'الذي ليس بعده شيء.',
+'الظاهر':'العالي فوق خلقه، الذي ظهرت دلائل قدرته.',
+'الباطن':'الذي لا تحيط به الأبصار، والعالم ببواطن الأمور.',
+'الوالي':'المالك المدبر لجميع الأمور.',
+'المتعالي':'المنزه عن صفات النقص، العالي على خلقه.',
+'البر':'كثير الإحسان واللطف بعباده.',
+'التواب':'الذي يوفق عباده للتوبة ويقبل توبتهم.',
+'المنتقم':'الذي يعاقب من يستحق العقوبة بعدله.',
+'العفو':'الذي يمحو الذنوب ويتجاوز عن السيئات.',
+'الرؤوف':'شديد الرحمة والرفق بعباده.',
+'مالك الملك':'المالك لكل شيء، يعطي الملك وينزعه بحكمته.',
+'ذو الجلال والإكرام':'صاحب العظمة والكبرياء، وصاحب الفضل والإحسان.',
+'المقسط':'العادل الذي يحكم بالحق ولا يظلم.',
+'الجامع':'الذي يجمع الخلائق ليوم الحساب.',
+'الغني':'المستغني عن جميع خلقه، وكل الخلق محتاجون إليه.',
+'المغني':'الذي يغني من يشاء من عباده بفضله.',
+'المانع':'الذي يمنع بحكمته ما يشاء عمن يشاء.',
+'الضار':'الذي يقدّر الضر لحكمة وعدل، ولا يقع شيء إلا بإذنه.',
+'النافع':'الذي يقدّر النفع والخير لعباده.',
+'النور':'الذي نوّر السماوات والأرض، وهادي أهلها بنوره.',
+'الهادي':'الذي يهدي من يشاء إلى طريق الحق.',
+'البديع':'الذي أوجد الخلق على غير مثال سابق.',
+'الباقي':'الدائم الذي لا يلحقه فناء.',
+'الوارث':'الباقي بعد فناء الخلق، وإليه يرجع كل شيء.',
+'الرشيد':'الذي يرشد عباده إلى مصالحهم، وكل تدبيره حكمة.',
+'الصبور':'الذي لا يعجل بالعقوبة، ويمهل عباده بحكمة.'
+};
+
+const namesStyle = document.createElement('style');
+namesStyle.id = 'allah-names-interactive-style';
+namesStyle.textContent = `
+#namesGrid .allah-name-card{cursor:pointer;transition:transform .2s,border-color .2s,background .2s;min-height:65px}
+#namesGrid .allah-name-card:hover{transform:translateY(-4px);border-color:#e8c778;background:#1b2940}
+#allahNameModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:#050914dd;backdrop-filter:blur(7px)}
+#allahNameModal.show{display:flex}
+#allahNameModal .allah-modal-box{width:min(100%,480px);max-height:85vh;overflow:auto;background:linear-gradient(145deg,#182238,#0b1220);border:1px solid #c9a45c;border-radius:22px;padding:28px 22px;text-align:center;box-shadow:0 20px 65px #0009;color:#f3f0e8}
+#allahNameModal h3{color:#e8c778;font-size:32px;margin:12px 0}
+#allahNameModal p{font-size:18px;line-height:2;margin:12px 0}
+#allahNameModal button{border:1px solid #c9a45c;background:#c9a45c;color:#101827;border-radius:12px;padding:11px 25px;font-weight:bold;cursor:pointer;margin-top:15px}
+`;
+document.head.append(namesStyle);
+
+const namesModal=document.createElement('div');
+namesModal.id='allahNameModal';
+namesModal.setAttribute('role','dialog');
+namesModal.setAttribute('aria-modal','true');
+namesModal.setAttribute('aria-labelledby','allahModalTitle');
+namesModal.innerHTML=`
+ <div class="allah-modal-box">
+  <div style="font-size:34px;color:#e8c778">✦</div>
+  <small style="color:#e8c778">مِنْ أَسْمَاءِ اللهِ الْحُسْنَى</small>
+  <h3 id="allahModalTitle"></h3>
+  <p id="allahModalMeaning"></p>
+  <p style="font-size:13px;color:#c9a45c">تأمل في معنى الاسم، واستحضر أثره في حياتك.</p>
+  <button type="button" id="allahModalClose">إغلاق</button>
+ </div>`;
+document.body.append(namesModal);
+
+function closeAllahModal(){
+ namesModal.classList.remove('show');
+}
+namesModal.querySelector('#allahModalClose').addEventListener('click',closeAllahModal);
+namesModal.addEventListener('click',e=>{if(e.target===namesModal)closeAllahModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAllahModal()});
+
+allahNames.forEach((name,i)=>{
+ let card=document.createElement('button');
+ card.type='button';
+ card.className='allah-name-card';
+ card.style.cssText='padding:18px 10px;text-align:center;border:1px solid #b9954b66;border-radius:14px;background:#111a2b;color:#e8c778;font-size:17px;font-family:inherit';
+ card.textContent=(i+1)+' ـ '+name;
+ card.setAttribute('aria-label','شرح اسم الله '+name);
+ card.addEventListener('click',()=>{
+  namesModal.querySelector('#allahModalTitle').textContent=name;
+  namesModal.querySelector('#allahModalMeaning').textContent=allahMeanings[name] || 'تأمل في هذا الاسم من أسماء الله الحسنى، وارجع إلى كتب التفسير والعقيدة الموثوقة لمعرفة معناه.';
+  namesModal.classList.add('show');
+  namesModal.querySelector('#allahModalClose').focus();
+ });
+ document.querySelector('#namesGrid').append(card);
+});
 
 
 
