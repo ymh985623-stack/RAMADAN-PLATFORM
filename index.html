@@ -1451,34 +1451,15 @@ showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
 
-// RAMADAN-HOME-BACK-FIX-V6
-function ramadanGoHomeFinal(e){
- if(e){
-  e.preventDefault();
-  e.stopPropagation();
-  e.stopImmediatePropagation();
- }
+// RAMADAN-HOME-BUTTON-DIAGNOSTIC
+btn.onclick = null;
 
- const sections = document.querySelectorAll(
-  'section.section[id], section.hero[id]'
- );
+btn.addEventListener('click', function(e){
+ e.preventDefault();
+ e.stopPropagation();
+ alert('الاختبار نجح: ضغطة الزر وصلت للكود.');
+}, true);
 
- sections.forEach(section => {
-  section.classList.toggle('page-hidden', section.id !== 'home');
- });
-
- const footer = document.querySelector('footer');
- if(footer) footer.classList.remove('page-hidden');
-
- btn.style.display = 'none';
- document.title = 'الرئيسية | رمضان بداية التغيير';
-
- history.replaceState({page:'home'}, '', '#home');
- window.scrollTo({top:0, left:0, behavior:'instant'});
-}
-
-btn.onclick = ramadanGoHomeFinal;
-btn.addEventListener('pointerup', ramadanGoHomeFinal, true);
 
 
 window.addEventListener('popstate',()=>{
