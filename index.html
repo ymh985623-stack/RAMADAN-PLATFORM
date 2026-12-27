@@ -1755,4 +1755,28 @@ if ('serviceWorker' in navigator) {
 
 
 
+
+<script id="REMOVE-ALLAH-EXPLANATION-POPUP-FINAL">
+(function(){
+  const removePopup = () => {
+    document.getElementById('allahNameModal')?.remove();
+    document.getElementById('allah-names-interactive-style')?.remove();
+  };
+  removePopup();
+  document.addEventListener('DOMContentLoaded', removePopup);
+  document.addEventListener('click', function(e){
+    const card = e.target.closest('#namesGrid button, #namesGrid [role="button"]');
+    if(card){
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      removePopup();
+    }
+  }, true);
+  new MutationObserver(removePopup).observe(document.documentElement,{
+    childList:true,subtree:true
+  });
+})();
+</script>
+
 </body></html>
