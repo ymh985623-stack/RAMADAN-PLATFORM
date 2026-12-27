@@ -1449,7 +1449,13 @@ showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
 
-btn.addEventListener('click',()=>showPage('home',true));
+btn.addEventListener('click',function(e){
+e.preventDefault();
+e.stopPropagation();
+showPage('home',false);
+history.replaceState({page:'home'},'','#home');
+window.scrollTo({top:0,left:0,behavior:'instant'});
+});
 window.addEventListener('popstate',()=>{
 showPage(location.hash.slice(1)||'home',false);
 });
