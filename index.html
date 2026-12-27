@@ -1399,7 +1399,7 @@ if(oldButton)oldButton.remove();
 const btn=document.createElement('button');
 btn.id='pageBackButton';
 btn.textContent='⌂ العودة للرئيسية';
-btn.style.cssText='position:fixed;bottom:20px;left:20px;z-index:99999;background:#c9a45c;color:#101827;border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #0005;display:none';
+btn.style.cssText='position:fixed;bottom:20px;left:20px;z-index:2147483647;pointer-events:auto;touch-action:manipulation;background:#c9a45c;color:#101827;border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #0005;display:none';
 document.body.appendChild(btn);
 
 const style=document.createElement('style');
@@ -1447,6 +1447,17 @@ if(!pageSections.some(s=>s.id===id))return;
 e.preventDefault();
 showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
+},true);
+
+// RAMADAN-HOME-BACK-FIX-V1
+document.addEventListener('click',function(e){
+ const back=e.target.closest('#pageBackButton');
+ if(!back)return;
+ e.preventDefault();
+ e.stopPropagation();
+ showPage('home',false);
+ history.replaceState({page:'home'},'','#home');
+ window.scrollTo({top:0,left:0,behavior:'instant'});
 },true);
 
 btn.addEventListener('click',function(e){
