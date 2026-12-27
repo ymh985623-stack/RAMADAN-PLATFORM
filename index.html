@@ -1393,15 +1393,6 @@ occasions:'المناسبات الإسلامية',
 levels:'المستويات والإنجازات',
 };
 
-const oldButton=document.getElementById('pageBackButton');
-if(oldButton)oldButton.remove();
-
-const btn=document.createElement('button');
-btn.id='pageBackButton';
-btn.textContent='⌂ العودة للرئيسية';
-btn.style.cssText='position:fixed;bottom:20px;left:20px;z-index:2147483647;pointer-events:auto;touch-action:manipulation;background:#c9a45c;color:#101827;border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer;box-shadow:0 5px 20px #0005;display:none';
-document.body.appendChild(btn);
-
 const style=document.createElement('style');
 style.textContent='.page-hidden{display:none!important}section.section[id]{scroll-margin-top:100px}';
 document.head.appendChild(style);
@@ -1420,7 +1411,6 @@ const footer=document.querySelector('footer');
 if(footer)footer.classList.toggle('page-hidden',id!=='home');
 
 document.title=(titles[id]||'الرئيسية')+' | رمضان بداية التغيير';
-btn.style.display=id==='home'?'none':'block';
 
 if(push)history.pushState({page:id},'',id==='home'?'#home':'#'+id);
 if(id==='home'){
@@ -1450,17 +1440,6 @@ e.preventDefault();
 showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
-
-// RAMADAN-HOME-BUTTON-DIAGNOSTIC
-btn.onclick = null;
-
-btn.addEventListener('click', function(e){
- e.preventDefault();
- e.stopPropagation();
- alert('الاختبار نجح: ضغطة الزر وصلت للكود.');
-}, true);
-
-
 
 window.addEventListener('popstate',()=>{
 showPage(location.hash.slice(1)||'home',false);
