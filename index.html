@@ -1451,14 +1451,23 @@ showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
 
-// RAMADAN-HOME-BACK-FIX-V3
-btn.onclick=function(e){
+// RAMADAN-HOME-BACK-FIX-V4
+btn.onclick = null;
+
+document.addEventListener('click', function(e){
+ const r = btn.getBoundingClientRect();
+ if (btn.style.display === 'none') return;
+ if (e.clientX < r.left || e.clientX > r.right ||
+     e.clientY < r.top || e.clientY > r.bottom) return;
+
  e.preventDefault();
- pageSections=Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
- showPage('home',false);
- history.replaceState({page:'home'},'','#home');
- window.scrollTo({top:0,left:0,behavior:'instant'});
-};
+ e.stopPropagation();
+
+ pageSections = Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
+ showPage('home', false);
+ history.replaceState({page:'home'}, '', '#home');
+ window.scrollTo({top:0, left:0, behavior:'instant'});
+}, true);
 
 window.addEventListener('popstate',()=>{
 showPage(location.hash.slice(1)||'home',false);
