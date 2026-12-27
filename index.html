@@ -1460,6 +1460,27 @@ document.addEventListener('click',function(e){
  window.scrollTo({top:0,left:0,behavior:'instant'});
 },true);
 
+
+// RAMADAN-HOME-DIRECT-FIX-V2
+btn.addEventListener('click',function(e){
+ e.preventDefault();
+ e.stopImmediatePropagation();
+
+ pageSections.forEach(section=>{
+  section.classList.toggle('page-hidden',section.id!=='home');
+ });
+
+ const footer=document.querySelector('footer');
+ if(footer)footer.classList.remove('page-hidden');
+
+ btn.style.display='none';
+ document.title='الرئيسية | رمضان بداية التغيير';
+
+ history.replaceState({page:'home'},'','#home');
+
+ window.scrollTo({top:0,left:0,behavior:'instant'});
+},false);
+
 btn.addEventListener('click',function(e){
 e.preventDefault();
 e.stopPropagation();
