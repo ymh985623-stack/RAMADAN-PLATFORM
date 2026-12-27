@@ -1451,23 +1451,35 @@ showPage(id,true);
 document.querySelector('#navLinks')?.classList.remove('open');
 },true);
 
-// RAMADAN-HOME-BACK-FIX-V4
-btn.onclick = null;
+// RAMADAN-HOME-BACK-FIX-V6
+function ramadanGoHomeFinal(e){
+ if(e){
+  e.preventDefault();
+  e.stopPropagation();
+  e.stopImmediatePropagation();
+ }
 
-document.addEventListener('click', function(e){
- const r = btn.getBoundingClientRect();
- if (btn.style.display === 'none') return;
- if (e.clientX < r.left || e.clientX > r.right ||
-     e.clientY < r.top || e.clientY > r.bottom) return;
+ const sections = document.querySelectorAll(
+  'section.section[id], section.hero[id]'
+ );
 
- e.preventDefault();
- e.stopPropagation();
+ sections.forEach(section => {
+  section.classList.toggle('page-hidden', section.id !== 'home');
+ });
 
- pageSections = Array.from(document.querySelectorAll('section.section[id], section.hero[id]'));
- showPage('home', false);
+ const footer = document.querySelector('footer');
+ if(footer) footer.classList.remove('page-hidden');
+
+ btn.style.display = 'none';
+ document.title = 'الرئيسية | رمضان بداية التغيير';
+
  history.replaceState({page:'home'}, '', '#home');
  window.scrollTo({top:0, left:0, behavior:'instant'});
-}, true);
+}
+
+btn.onclick = ramadanGoHomeFinal;
+btn.addEventListener('pointerup', ramadanGoHomeFinal, true);
+
 
 window.addEventListener('popstate',()=>{
 showPage(location.hash.slice(1)||'home',false);
