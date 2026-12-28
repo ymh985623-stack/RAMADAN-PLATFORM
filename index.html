@@ -918,9 +918,9 @@ style="width:100%;padding:12px;border-radius:10px" aria-label="عدد التسب
    <p>اجعل لكل يوم أثرًا طيبًا، وتابع إنجازاتك خطوة بخطوة.</p>
   </div>
   <div class="faith-panel">
-   <div class="faith-top"><strong>إنجازات اليوم</strong><strong id="faithPercent">0%</strong></div>
-   <div class="faith-track"><span id="faithBar"></span></div>
-   <p id="faithMessage">ابدأ أول خطوة في رحلتك اليوم.</p>
+   <div class="faith-top"><strong>إنجازات اليوم</strong><strong id="journeyFaithPercent">0%</strong></div>
+   <div class="faith-track"><span id="journeyFaithBar"></span></div>
+   <p id="journeyFaithMessage">ابدأ أول خطوة في رحلتك اليوم.</p>
    <div class="faith-tasks">
     <label><input type="checkbox" data-faith="0"> 📖 قراءة ورد من القرآن</label>
     <label><input type="checkbox" data-faith="1"> 🕌 المحافظة على الصلاة</label>
@@ -2102,9 +2102,9 @@ if ('serviceWorker' in navigator) {
  function render(){
   const count=boxes.filter(x=>x.checked).length;
   const percent=Math.round(count/boxes.length*100);
-  document.getElementById('faithPercent').textContent=percent+'%';
-  document.getElementById('faithBar').style.width=percent+'%';
-  document.getElementById('faithMessage').textContent=count===5?'ما شاء الله! أتممت مهام اليوم، تقبّل الله منك.':count===0?'ابدأ أول خطوة في رحلتك اليوم.':'أحسنت! أنجزت '+count+' من 5 مهام، استمر.';
+  document.getElementById('journeyFaithPercent').textContent=percent+'%';
+  document.getElementById('journeyFaithBar').style.width=percent+'%';
+  document.getElementById('journeyFaithMessage').textContent=count===5?'ما شاء الله! أتممت مهام اليوم، تقبّل الله منك.':count===0?'ابدأ أول خطوة في رحلتك اليوم.':'أحسنت! أنجزت '+count+' من 5 مهام، استمر.';
   document.querySelectorAll('[data-faith-badge]').forEach(b=>b.classList.toggle('unlocked',count>=Number(b.dataset.faithBadge)));
   try{localStorage.setItem(key,JSON.stringify({date:today(),done:boxes.filter(x=>x.checked).map(x=>Number(x.dataset.faith))}));}catch(e){}
  }
